@@ -1,0 +1,242 @@
+
+.compare-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.08);
+  z-index: 99990;
+  padding: 24px 60px;
+  animation: slideUpCompare 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top: 1px solid #eeeeee;
+  font-family: 'Outfit', sans-serif;
+}
+
+.compare-bar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.compare-bar-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.compare-bar-title {
+  font-size: 24px;
+  font-weight: 450;
+  color: #111111;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+
+.compare-bar-middle {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.compare-slots-flex {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.compare-slot-item {
+  width: 70px;
+  height: 95px;
+  position: relative;
+}
+
+
+.compare-slot-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed #cccccc;
+  border-radius: 4px;
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slot-dot-ring {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #dddddd;
+}
+
+.compare-product-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.compare-thumb-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.compare-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.compare-thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  padding: 0;
+  z-index: 2;
+}
+
+.compare-thumb-remove:hover {
+  background-color: #ea3434;
+  transform: scale(1.15);
+}
+
+
+.compare-bar-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 200px;
+}
+
+.compare-actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.compare-row-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.compare-btn-submit {
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 36px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compare-btn-submit:hover {
+  background-color: #333333;
+}
+
+.compare-btn-dismiss {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #111111;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.compare-btn-dismiss:hover {
+  color: #ea3434;
+  transform: scale(1.1);
+}
+
+.compare-btn-clear-link {
+    margin-right: 48px;
+  background: none;
+  border: none;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+  text-underline-offset: 3px;
+}
+
+.compare-btn-clear-link:hover {
+  color: #ea3434;
+}
+
+
+@keyframes slideUpCompare {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: comparePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes comparePop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .compare-sticky-bar {
+    padding: 16px 20px;
+  }
+  .compare-bar-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .compare-bar-title {
+    font-size: 20px;
+    text-align: center;
+  }
+  .compare-bar-right {
+    width: 100%;
+    justify-content: center;
+  }
+}
